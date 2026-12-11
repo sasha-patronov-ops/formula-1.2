@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Формула Здоровья — эко-лавка свежести: фермерские фрукты, овощи, зелень и ягоды. Соберите свою формулу дня.">
+<meta name="theme-color" content="#f4f8e7">
+<title>Формула Здоровья — эко-лавка свежести</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="wallpaper" aria-hidden="true">
+  <span class="wp-blob wp-b1"></span><span class="wp-blob wp-b2"></span><span class="wp-blob wp-b3"></span><span class="wp-blob wp-b4"></span>
+  <div class="wp-fruits" id="wpFruits" data-anim></div>
+</div>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e04b"/><stop offset="1" stop-color="#3f8f3a"/></linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58b531"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient>
+  </defs>
+  <symbol id="p-avocado" viewBox="0 0 120 120"><path d="M60 12c-8 0-14 6-16 14-3 12-17 23-17 42 0 21 15 36 33 36s33-15 33-36c0-19-14-30-17-42-2-8-8-14-16-14z" fill="#3f7d2c"/><path d="M60 22c-5 0-9 4-11 10-3 11-15 21-15 37 0 16 12 28 26 28s26-12 26-28c0-16-12-26-15-37-2-6-6-10-11-10z" fill="#cfe98a"/><circle cx="60" cy="72" r="16" fill="#8a5a2b"/><circle cx="54" cy="66" r="5" fill="#b07c42"/></symbol>
+  <symbol id="p-apple" viewBox="0 0 120 120"><path d="M60 36c-6-9-19-11-27-4-10 9-12 27-6 43 5 14 15 23 25 21 3-1 5-1 8 0 10 2 20-7 25-21 6-16 4-34-6-43-8-7-21-5-27 4z" fill="#7cc242"/><path d="M60 32c0-8 4-13 9-16" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M67 20c10-9 23-7 27 0-8 9-21 9-27 0z" fill="#3f7d2c"/><ellipse cx="45" cy="58" rx="7" ry="13" fill="#fff" opacity=".35" transform="rotate(-18 45 58)"/></symbol>
+  <symbol id="p-banana" viewBox="0 0 120 120"><path d="M28 32c0 35 27 60 62 60 8 0 14-2 18-6-1-4-4-6-9-5-31 4-58-19-62-51-1-5-3-8-6-8s-3 5-3 10z" fill="#ffcf3f"/><path d="M33 40c5 27 28 45 56 45" stroke="#e8a81c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="34" r="4.5" fill="#7a4a21"/><circle cx="104" cy="86" r="4.5" fill="#7a4a21"/></symbol>
+  <symbol id="p-kiwi" viewBox="0 0 120 120"><circle cx="60" cy="62" r="41" fill="#7a5230"/><circle cx="60" cy="62" r="35" fill="#8fc93a"/><circle cx="60" cy="62" r="12" fill="#eef7c8"/><g fill="#2c2c1e"><ellipse cx="60" cy="41" rx="2" ry="4.5"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(45 60 62)"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(90 60 62)"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(135 60 62)"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(180 60 62)"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(225 60 62)"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(270 60 62)"/><ellipse cx="60" cy="41" rx="2" ry="4.5" transform="rotate(315 60 62)"/></g></symbol>
+  <symbol id="p-carrot" viewBox="0 0 120 120"><path d="M56 34C50 22 42 15 33 13c2 11 9 19 19 23z" fill="#4c9a3f"/><path d="M60 33c0-13 3-21 9-27 4 9 3 19-3 29z" fill="#5fb54a"/><path d="M65 34c8-10 16-15 25-15-4 10-13 17-23 19z" fill="#3f7d2c"/><path d="M60 110c-4 0-8-3-9-8L42 54c-2-11 6-19 18-19s20 8 18 19l-9 48c-1 5-5 8-9 8z" fill="#ff8a2a"/><g stroke="#e06d12" stroke-width="3" stroke-linecap="round"><path d="M48 62h20"/><path d="M50 76h17"/><path d="M53 90h12"/></g></symbol>
+  <symbol id="p-tomato" viewBox="0 0 120 120"><circle cx="60" cy="69" r="38" fill="#ff5a3c"/><ellipse cx="45" cy="55" rx="8" ry="12" fill="#fff" opacity=".3" transform="rotate(-20 45 55)"/><g fill="#2f7a3d"><path d="M60 22c3 6 3 13 0 19-3-6-3-13 0-19z"/><path d="M60 22c3 6 3 13 0 19-3-6-3-13 0-19z" transform="rotate(40 60 37)"/><path d="M60 22c3 6 3 13 0 19-3-6-3-13 0-19z" transform="rotate(-40 60 37)"/><path d="M60 22c3 6 3 13 0 19-3-6-3-13 0-19z" transform="rotate(78 60 37)"/><path d="M60 22c3 6 3 13 0 19-3-6-3-13 0-19z" transform="rotate(-78 60 37)"/></g><circle cx="60" cy="35" r="5" fill="#3f8f3a"/></symbol>
+  <symbol id="p-broccoli" viewBox="0 0 120 120"><path d="M52 74h16l5 28c0 5-5 8-13 8s-13-3-13-8z" fill="#bfe3a0"/><g fill="#2f7a3d"><circle cx="38" cy="58" r="17"/><circle cx="60" cy="44" r="19"/><circle cx="82" cy="58" r="17"/><circle cx="48" cy="68" r="14"/><circle cx="72" cy="68" r="14"/></g><g fill="#4c9a3f"><circle cx="42" cy="52" r="4"/><circle cx="60" cy="40" r="4.5"/><circle cx="78" cy="54" r="4"/><circle cx="52" cy="64" r="3.5"/><circle cx="69" cy="62" r="3.5"/></g></symbol>
+  <symbol id="p-cucumber" viewBox="0 0 120 120"><g transform="rotate(-28 60 62)"><rect x="18" y="48" width="84" height="28" rx="14" fill="#3f8f3a"/><rect x="24" y="53" width="70" height="8" rx="4" fill="#5fb54a" opacity=".7"/><g fill="#2f6b26"><circle cx="34" cy="70" r="2.2"/><circle cx="52" cy="72" r="2.2"/><circle cx="70" cy="70" r="2.2"/><circle cx="86" cy="72" r="2.2"/></g><circle cx="101" cy="62" r="5" fill="#ffd23f"/></g></symbol>
+  <symbol id="p-spinach" viewBox="0 0 120 120"><path d="M60 104C35 89 25 60 40 33c17 9 25 28 20 51z" fill="#3f8f3a"/><path d="M60 104C85 89 95 60 80 33c-17 9-25 28-20 51z" fill="#2f7a3d"/><path d="M60 102c-6-25-4-50 0-67 4 17 6 42 0 67z" fill="#5fb54a"/><g stroke="#a8d96c" stroke-width="2" fill="none" stroke-linecap="round"><path d="M56 88C48 78 44 66 45 52"/><path d="M64 88c8-10 12-22 11-36"/></g></symbol>
+  <symbol id="p-basil" viewBox="0 0 120 120"><path d="M60 108V48" stroke="#2f7a3d" stroke-width="4" stroke-linecap="round"/><path d="M60 88C42 88 31 76 33 61c17 0 27 11 27 27z" fill="#3f8f3a"/><path d="M60 88c18 0 29-12 27-27-17 0-27 11-27 27z" fill="#2f7a3d"/><path d="M60 66C46 64 39 54 41 43c13 2 19 11 19 23z" fill="#4c9a3f"/><path d="M60 66c14-2 21-12 19-23-13 2-19 11-19 23z" fill="#3f8f3a"/><path d="M60 50c-8-2-12-8-10-16 8 2 10 8 10 16z" fill="#7b5bb5"/><path d="M60 50c8-2 12-8 10-16-8 2-10 8-10 16z" fill="#8f6cc9"/><circle cx="60" cy="32" r="4" fill="#a58ad6"/></symbol>
+  <symbol id="p-mint" viewBox="0 0 120 120"><path d="M60 108V28" stroke="#2f8f5f" stroke-width="4" stroke-linecap="round"/><path d="M60 90C44 90 34 80 36 67c15 0 24 9 24 23z" fill="#39c78f"/><path d="M60 90c16 0 26-10 24-23-15 0-24 9-24 23z" fill="#4ecb8f"/><path d="M60 66C47 64 40 55 42 45c12 2 18 10 18 21z" fill="#4ecb8f"/><path d="M60 66c13-2 20-11 18-21-12 2-18 10-18 21z" fill="#39c78f"/><path d="M60 44c-9-2-13-8-11-15 8 2 11 7 11 15z" fill="#39c78f"/><path d="M60 44c9-2 13-8 11-15-8 2-11 7-11 15z" fill="#4ecb8f"/><g stroke="#bff0d9" stroke-width="1.8" fill="none"><path d="M46 76l10 8"/><path d="M74 76l-10 8"/><path d="M49 53l8 8"/><path d="M71 53l-8 8"/></g></symbol>
+  <symbol id="p-rucola" viewBox="0 0 120 120"><path d="M60 108C56 94 46 90 40 80c6-2 10-2 14 0-8-8-15-15-15-27 6 0 11 2 15 6-4-10-4-21 6-31 10 10 10 21 6 31 4-4 9-6 15-6 0 12-7 19-15 27 4-2 8-2 14 0-6 10-16 14-20 28z" fill="#4c9a3f"/><path d="M60 100V42" stroke="#a8d96c" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="p-strawberry" viewBox="0 0 120 120"><path d="M60 110C42 98 27 79 27 61c0-13 10-21 23-21h20c13 0 23 8 23 21 0 18-15 37-33 49z" fill="#f43f5e"/><g fill="#ffe9a8"><ellipse cx="46" cy="58" rx="1.7" ry="2.7"/><ellipse cx="60" cy="54" rx="1.7" ry="2.7"/><ellipse cx="74" cy="58" rx="1.7" ry="2.7"/><ellipse cx="40" cy="72" rx="1.7" ry="2.7"/><ellipse cx="54" cy="70" rx="1.7" ry="2.7"/><ellipse cx="68" cy="70" rx="1.7" ry="2.7"/><ellipse cx="80" cy="72" rx="1.7" ry="2.7"/><ellipse cx="48" cy="86" rx="1.7" ry="2.7"/><ellipse cx="62" cy="86" rx="1.7" ry="2.7"/><ellipse cx="74" cy="86" rx="1.7" ry="2.7"/><ellipse cx="56" cy="98" rx="1.7" ry="2.7"/><ellipse cx="66" cy="98" rx="1.7" ry="2.7"/></g><path d="M42 38l9 8 9-11 9 11 9-8 7 11H35z" fill="#3f8f3a"/><path d="M60 36c0-6 2-10 5-13" stroke="#2f7a3d" stroke-width="4" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="p-blueberry" viewBox="0 0 120 120"><path d="M84 42c8-10 18-13 26-11-3 9-13 15-24 15z" fill="#3f8f3a"/><circle cx="44" cy="66" r="19" fill="#5a6fd8"/><circle cx="79" cy="61" r="16" fill="#4a5fc9"/><circle cx="62" cy="90" r="15" fill="#6a7fe8"/><circle cx="38" cy="60" r="4.5" fill="#fff" opacity=".4"/><circle cx="74" cy="56" r="3.6" fill="#fff" opacity=".4"/><circle cx="57" cy="85" r="3.4" fill="#fff" opacity=".4"/><g fill="#2e3f9e"><path d="M44 46l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path d="M79 44l1.7 3.4 3.4 1.7-3.4 1.7-1.7 3.4-1.7-3.4-3.4-1.7 3.4-1.7z"/><path d="M62 74l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6z"/></g></symbol>
+  <symbol id="p-raspberry" viewBox="0 0 120 120"><path d="M50 42c-8-4-12-10-11-18 9 1 14 7 15 16z" fill="#3f8f3a"/><path d="M70 42c8-4 12-10 11-18-9 1-14 7-15 16z" fill="#4c9a3f"/><path d="M60 40V26" stroke="#2f7a3d" stroke-width="4" stroke-linecap="round"/><g fill="#ff5a8a"><circle cx="50" cy="52" r="9"/><circle cx="60" cy="50" r="9"/><circle cx="70" cy="52" r="9"/><circle cx="44" cy="64" r="9"/><circle cx="54" cy="63" r="9"/><circle cx="64" cy="63" r="9"/><circle cx="74" cy="64" r="9"/><circle cx="49" cy="76" r="9"/><circle cx="60" cy="75" r="9"/><circle cx="71" cy="76" r="9"/><circle cx="54" cy="88" r="8.5"/><circle cx="66" cy="88" r="8.5"/><circle cx="60" cy="98" r="7.5"/></g><g fill="#ffb1c9"><circle cx="47" cy="49" r="2.2"/><circle cx="57" cy="47" r="2.2"/><circle cx="67" cy="49" r="2.2"/><circle cx="41" cy="61" r="2.2"/><circle cx="51" cy="60" r="2.2"/><circle cx="61" cy="60" r="2.2"/><circle cx="71" cy="61" r="2.2"/><circle cx="46" cy="73" r="2.2"/><circle cx="57" cy="72" r="2.2"/><circle cx="68" cy="73" r="2.2"/><circle cx="51" cy="85" r="2"/><circle cx="63" cy="85" r="2"/></g></symbol>
+  <symbol id="p-currant" viewBox="0 0 120 120"><path d="M28 16C44 24 58 34 72 50" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 28c8-8 17-10 25-7-4 8-14 12-23 11z" fill="#3f8f3a"/><g stroke="#7a4a21" stroke-width="2.5" fill="none"><path d="M50 32l-6 18"/><path d="M62 40l4 6"/><path d="M56 36l0 34"/><path d="M70 48l10 18"/></g><circle cx="44" cy="62" r="13" fill="#ff4438"/><circle cx="66" cy="56" r="12" fill="#ff5a3c"/><circle cx="56" cy="82" r="12" fill="#e8362e"/><circle cx="80" cy="76" r="11" fill="#ff4438"/><g fill="#fff" opacity=".45"><ellipse cx="40" cy="57" rx="3" ry="4"/><ellipse cx="62" cy="51" rx="2.7" ry="3.6"/><ellipse cx="52" cy="77" rx="2.7" ry="3.6"/><ellipse cx="76" cy="71" rx="2.5" ry="3.4"/></g><g fill="#7a2a1e"><circle cx="46" cy="74" r="1.6"/><circle cx="68" cy="67" r="1.5"/><circle cx="58" cy="93" r="1.5"/><circle cx="82" cy="86" r="1.4"/></g></symbol>
+  <symbol id="p-lemon" viewBox="0 0 120 120"><ellipse cx="60" cy="66" rx="36" ry="26" fill="#ffd23f"/><ellipse cx="22" cy="66" rx="7" ry="6" fill="#ffd23f"/><ellipse cx="98" cy="66" rx="7" ry="6" fill="#ffd23f"/><path d="M38 56c6-7 14-10 22-10" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45" fill="none"/><path d="M70 40c8-10 19-13 27-10-4 9-15 14-25 13z" fill="#3f8f3a"/><g fill="#f0b429"><circle cx="52" cy="76" r="1.6"/><circle cx="66" cy="80" r="1.6"/><circle cx="76" cy="70" r="1.6"/></g></symbol>
+  <symbol id="i-crate" viewBox="0 0 120 60"><rect x="4" y="8" width="112" height="48" rx="6" fill="#c98a4b"/><rect x="4" y="8" width="112" height="9" rx="4" fill="#e5b06e"/><g stroke="#a96f36" stroke-width="3"><path d="M34 17v39M60 17v39M86 17v39"/></g></symbol>
+  <symbol id="i-basketw" viewBox="0 0 120 70"><path d="M30 24c0-14 12-21 30-21s30 7 30 21" fill="none" stroke="#b5793c" stroke-width="6" stroke-linecap="round"/><path d="M8 24h104l-10 38a8 8 0 01-8 6H26a8 8 0 01-8-6z" fill="#c98a4b"/><path d="M8 24h104l-3 11H11z" fill="#e5b06e"/><g stroke="#a96f36" stroke-width="2.5" opacity=".85"><path d="M22 35l6 31M42 35l3 31M60 35v31M78 35l-3 31M98 35l-6 31"/></g></symbol>
+  <symbol id="i-logo" viewBox="0 0 48 48"><path d="M18 6h12M21 6v10l-9 16c-2.5 4.5.5 10 5.7 10h12.6c5.2 0 8.2-5.5 5.7-10l-9-16V6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 27l-5 9c-1.8 3.2.4 7 4.1 7h14.8c3.7 0 5.9-3.8 4.1-7l-5-9z" fill="url(#logoGrad)"/><circle cx="24" cy="33" r="2.2" fill="#eaffc4"/><circle cx="29" cy="37.5" r="1.6" fill="#eaffc4"/><path d="M30 8c6-5 12-5 15-1-4 5-11 5-15 1z" fill="#58b531"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h15l-1.6 9.4a2 2 0 01-2 1.6H8.1a2 2 0 01-2-1.6z"/><path d="M8.5 9.5L12 3.5l3.5 6"/><path d="M9.5 13v4M14.5 13v4"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3A1.5 1.5 0 0121.5 9.5V18a1.5 1.5 0 01-1.5 1.5H4A1.5 1.5 0 012.5 18V9.5A1.5 1.5 0 014 8z"/><circle cx="12" cy="13" r="3.6"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10.5 4.5 4.5 10.5 4 20c9.5-.5 15.5-6.5 16-16z"/><path d="M4.5 19.5C8 13.5 13 8.5 19 5"/></g></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a3 3 0 002.6 4.5h8.8A3 3 0 0019 18l-5-9V3"/><path d="M7.5 15h9"/></g></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="6" width="12" height="9" rx="1"/><path d="M13.5 9h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.9"/><circle cx="16.5" cy="17.5" r="1.9"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6V12c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V5.6z"/><path d="M8.5 12l2.4 2.4 4.6-4.9"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5 4.5 5 9.5a5 5 0 01-10 0c0-2 1-4 2.5-5.5C10 9 11 10 12 10c-.5-2 0-5 0-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M5 8l2-4h10l2 4M7.5 8v12M16.5 8v12"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 006 6l1.5-2.5L20 15v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3L2.5 10.5l6 2.2 2.2 6 3-4.2 5.3 3.5z"/><path d="M8.5 12.7L21.5 3"/></g></symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24"><path d="M4 7c1 7 5 11 10 11h1v-4c2 0 3 1 4 4h3c-1-3-2-5-4-6 2-1 3-3 4-5h-3c-1 2-2 4-4 4V7h-3v6C9 12 7 9 7 7z" fill="currentColor"/></symbol>
+  <symbol id="i-rutube" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2l5.2 2.8-5.2 2.8z" fill="currentColor"/><circle cx="18.2" cy="7.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2-2.2 7.3-2.2-7.3-7.3-2.2 7.3-2.2z" fill="currentColor"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></g></symbol>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="container header-in">
+    <a class="logo" href="#top" aria-label="Формула Здоровья — на главную">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="logo-txt"><b>ФОРМУЛА</b><span>здоровья</span></span>
+    </a>
+    <div class="nav-wrap">
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#about" data-nav>О лавке</a>
+        <a href="#catalog" data-nav>Каталог</a>
+        <a href="#gallery" data-nav>Галерея</a>
+        <a href="#delivery" data-nav>Доставка</a>
+        <a href="#contacts" data-nav>Контакты</a>
+      </nav>
+      <button class="basket-btn" id="basketBtn" type="button" aria-label="Корзина пуста">
+        <svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg>
+        <span class="basket-total" id="basketTotal">0 ₽</span>
+        <span class="basket-count" id="basketCount">0</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Меню">
+        <svg class="ic when-closed" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="ic when-open" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob blob-1"></span><span class="blob blob-2"></span><span class="blob blob-3"></span>
+  </div>
+  <div class="float-wrap" data-speed=".14" style="--d:14;--fdur:6.5s;top:14%;left:3%;width:64px;height:64px" aria-hidden="true"><svg><use href="#p-apple"/></svg></div>
+  <div class="float-wrap hide-m" data-speed=".22" style="--d:20;--fdur:7.5s;--fdel:.8s;bottom:22%;left:6%;width:56px;height:56px" aria-hidden="true"><svg><use href="#p-carrot"/></svg></div>
+  <div class="float-wrap" data-speed=".1" style="--d:9;--fdur:5.6s;--fdel:.4s;top:11%;right:4%;width:58px;height:58px" aria-hidden="true"><svg><use href="#p-strawberry"/></svg></div>
+  <div class="float-wrap hide-m" data-speed=".26" style="--d:24;--fdur:8s;--fdel:1.2s;bottom:14%;right:7%;width:52px;height:52px" aria-hidden="true"><svg><use href="#p-lemon"/></svg></div>
+  <div class="float-wrap hide-m" data-speed=".18" style="--d:16;--fdur:6.8s;--fdel:2s;top:48%;left:44%;width:44px;height:44px;opacity:.75" aria-hidden="true"><svg><use href="#p-mint"/></svg></div>
+
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" data-in style="--d:.05s"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>эко-лавка · сезон 2026</span>
+      <h1 data-in style="--d:.15s">Собери свою <span class="hl">формулу здоровья</span> из свежих плодов</h1>
+      <p class="hero-sub" data-in style="--d:.28s">Фрукты, овощи, зелень и ягоды с <b>48 проверенных ферм</b> — с грядки до двери за 24 часа. Выбирайте ингредиенты, а индекс свежести мы посчитаем сами.</p>
+      <div class="hero-cta" data-in style="--d:.4s">
+        <a class="btn btn-primary" href="#catalog"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg>Собрать формулу</a>
+        <a class="btn btn-ghost" href="#gallery"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Витрина недели</a>
+      </div>
+      <div class="trust" data-in style="--d:.5s">
+        <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Без пестицидов</span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Эко-упаковка</span>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Доставка до 10:00</span>
+      </div>
+      <div class="hero-stats" data-in style="--d:.6s">
+        <div class="stat"><b><span data-count="48">48</span></b><span>ферм-партнёров</span></div>
+        <div class="stat"><b><span data-count="24">24</span><i>ч</i></b><span>от грядки до двери</span></div>
+        <div class="stat"><b><span data-count="4.9" data-dec="1">4,9</span><i>★</i></b><span>оценка покупателей</span></div>
+        <div class="stat"><b><span data-count="12400">12 400</span></b><span>корзин собрано</span></div>
+      </div>
+    </div>
+
+    <div class="hero-scene" data-in style="--d:.3s">
+      <div class="sign-rig" id="signRig">
+        <span class="chain chain-l" aria-hidden="true"></span>
+        <span class="chain chain-r" aria-hidden="true"></span>
+        <div class="board" id="signBoard" title="Щёлкните по вывеске — включите или выключите неон">
+          <span class="board-awning" aria-hidden="true"></span>
+          <span class="screw" aria-hidden="true"></span><span class="screw" aria-hidden="true"></span>
+          <span class="screw" aria-hidden="true"></span><span class="screw" aria-hidden="true"></span>
+          <div class="neon neon-1" aria-label="Формула"><span class="n" style="--i:0">Ф</span><span class="n" style="--i:1">О</span><span class="n" style="--i:2">Р</span><span class="n" style="--i:3">М</span><span class="n" style="--i:4">У</span><span class="n" style="--i:5">Л</span><span class="n" style="--i:6">А</span></div>
+          <div class="neon neon-2" aria-label="Здоровья"><span class="n" style="--i:7">З</span><span class="n" style="--i:8">Д</span><span class="n fl" style="--i:9">О</span><span class="n" style="--i:10">Р</span><span class="n" style="--i:11">О</span><span class="n" style="--i:12">В</span><span class="n" style="--i:13">Ь</span><span class="n" style="--i:14">Я</span></div>
+          <div><span class="open-pill"><span class="when-on">OPEN · 24/7</span><span class="when-off">ЗАКРЫТО</span></span></div>
+          <div class="board-sub">рынок свежести · осн. 2019</div>
+        </div>
+        <button class="cord" id="signCord" type="button" role="switch" aria-checked="true" aria-label="Выключатель неоновой вывески" title="Потяните за шнурок">
+          <span class="cord-line" aria-hidden="true"></span><span class="cord-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="sign-glow" aria-hidden="true"></div>
+      <svg class="crate" viewBox="0 0 300 150" aria-hidden="true">
+        <use href="#p-broccoli" x="26" y="4" width="72" height="72"/>
+        <use href="#p-tomato" x="96" y="10" width="68" height="68"/>
+        <use href="#p-avocado" x="160" y="6" width="70" height="70"/>
+        <use href="#p-lemon" x="222" y="22" width="56" height="56"/>
+        <rect x="10" y="62" width="280" height="80" rx="10" fill="#d9a05b"/>
+        <rect x="10" y="72" width="280" height="70" rx="8" fill="#c98a4b"/>
+        <g stroke="#a96f36" stroke-width="4"><path d="M75 72v70M150 72v70M225 72v70"/></g>
+        <rect x="10" y="62" width="280" height="12" rx="6" fill="#e5b06e"/>
+        <text x="150" y="118" text-anchor="middle" font-family="Unbounded, Manrope, sans-serif" font-weight="700" font-size="15" fill="#7a4a21" opacity=".75">ФЕРМА №7</text>
+      </svg>
+      <span class="price-tag" aria-hidden="true">−20% на авокадо</span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">листайте<svg class="ic"><use href="#i-chev"/></svg></div>
+</section>
+
+<div class="ticker" aria-label="Акции недели">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span><svg class="ic"><use href="#p-avocado"/></svg>Авокадо Хасс <em>−20%</em> до пятницы</span>
+      <span><svg class="ic"><use href="#i-star"/></svg>Киви: <em>110% витамина C</em> в одном плоде</span>
+      <span><svg class="ic"><use href="#i-truck"/></svg>Бесплатная доставка от <em>2 500 ₽</em></span>
+      <span><svg class="ic"><use href="#i-clock"/></svg>Урожай собираем в день заказа</span>
+      <span><svg class="ic"><use href="#p-strawberry"/></svg>Клубника «Азия» — дневная норма C</span>
+      <span><svg class="ic"><use href="#i-basket"/></svg>Подписка «Корзина недели» <em>−10%</em></span>
+      <span><svg class="ic"><use href="#i-shield"/></svg>48 ферм · <em>0 пестицидов</em></span>
+      <span><svg class="ic"><use href="#i-leaf"/></svg>Свежая зелень каждые 48 часов</span>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span><svg class="ic"><use href="#p-avocado"/></svg>Авокадо Хасс <em>−20%</em> до пятницы</span>
+      <span><svg class="ic"><use href="#i-star"/></svg>Киви: <em>110% витамина C</em> в одном плоде</span>
+      <span><svg class="ic"><use href="#i-truck"/></svg>Бесплатная доставка от <em>2 500 ₽</em></span>
+      <span><svg class="ic"><use href="#i-clock"/></svg>Урожай собираем в день заказа</span>
+      <span><svg class="ic"><use href="#p-strawberry"/></svg>Клубника «Азия» — дневная норма C</span>
+      <span><svg class="ic"><use href="#i-basket"/></svg>Подписка «Корзина недели» <em>−10%</em></span>
+      <span><svg class="ic"><use href="#i-shield"/></svg>48 ферм · <em>0 пестицидов</em></span>
+      <span><svg class="ic"><use href="#i-leaf"/></svg>Свежая зелень каждые 48 часов</span>
+    </div>
+  </div>
+</div>
+<div class="awning" aria-hidden="true"></div>
+
+<section class="sec" id="about" data-orn="about">
+  <div class="container">
+    <div class="about-head">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>о лавке</span>
+        <h2>Свежесть — это не обещание,<br>а технология</h2>
+        <p class="sec-sub">Короткая цепь между грядкой и вашей кухней: без складов, посредников и пластика — только сезон, фермер и честные цифры.</p>
+      </div>
+      <div class="fruit-box fb-a" data-anim data-reveal data-delay="90">
+        <svg viewBox="0 0 320 200" role="img" aria-label="Деревянный ящик с брокколи, томатами, авокадо и лимонами">
+          <ellipse cx="160" cy="184" rx="122" ry="11" fill="#2f7a3d" opacity=".13"/>
+          <g class="fb-i" style="--fdur:6s"><use href="#p-broccoli" x="40" y="30" width="82" height="82"/></g>
+          <g class="fb-i" style="--fdur:7s;--fdel:.5s"><use href="#p-tomato" x="106" y="38" width="74" height="74"/></g>
+          <g class="fb-i" style="--fdur:6.4s;--fdel:1s"><use href="#p-avocado" x="166" y="32" width="78" height="78"/></g>
+          <g class="fb-i" style="--fdur:7.6s;--fdel:.3s"><use href="#p-lemon" x="232" y="48" width="64" height="64"/></g>
+          <use href="#i-crate" x="44" y="96" width="232" height="116"/>
+          <g class="fb-i" style="--fdur:5.6s;--fdel:.8s"><use href="#p-carrot" x="4" y="116" width="58" height="58"/></g>
+          <g class="fb-i" style="--fdur:6.8s;--fdel:1.4s"><use href="#p-strawberry" x="270" y="134" width="46" height="46"/></g>
+        </svg>
+        <span class="fb-tag"><i></i>Урожай · сегодня</span>
+      </div>
+    </div>
+
+    <div class="about-stats" data-reveal>
+      <div class="astat"><b><span data-count="2019">2019</span></b><span>год основания лавки</span></div>
+      <div class="astat"><b><span data-count="6">6</span></b><span>регионов выращивания</span></div>
+      <div class="astat"><b><span data-count="0">0</span></b><span>пестицидов и воска</span></div>
+      <div class="astat"><b><span data-count="96">96</span><i>%</i></b><span>повторных заказов</span></div>
+    </div>
+
+    <div class="bene-grid">
+      <article class="bene" data-reveal style="--acc:linear-gradient(90deg,#a5e04b,#58b531);--accbg:#dcf2b4;--accic:#2f7a3d">
+        <div class="bene-ic"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></div>
+        <h3>24 часа от грядки</h3>
+        <p>Срезаем урожай утром — к 10:00 он уже у вашей двери. Холодовая цепь без разрывов.</p>
+      </article>
+      <article class="bene" data-reveal data-delay="90" style="--acc:linear-gradient(90deg,#39c78f,#2f9e8f);--accbg:#d9f5e8;--accic:#1c6b4f">
+        <div class="bene-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <h3>48 проверенных ферм</h3>
+        <p>Каждая ферма проходит аудит почвы и воды. Пестициды под запретом с 2019 года.</p>
+      </article>
+      <article class="bene" data-reveal data-delay="180" style="--acc:linear-gradient(90deg,#ffd23f,#ff8a2a);--accbg:#fff1e0;--accic:#b45309">
+        <div class="bene-ic"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></div>
+        <h3>Витаминный паспорт</h3>
+        <p>У каждого продукта — честные цифры: ккал, витамины и клетчатка на порцию.</p>
+      </article>
+      <article class="bene" data-reveal data-delay="270" style="--acc:linear-gradient(90deg,#ff7fb5,#e8508e);--accbg:#fde3ef;--accic:#c02670">
+        <div class="bene-ic"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></div>
+        <h3>Собираем под заказ</h3>
+        <p>Никаких складов: грядка получает ваш заказ и созревает ровно к сборке корзины.</p>
+      </article>
+    </div>
+
+    <div class="about-duo">
+      <article class="path-card" data-reveal>
+        <h3>Путь плода — ровно 24 часа</h3>
+        <ol class="path">
+          <li style="--pbg:#dcf2b4;--pic:#2f7a3d">
+            <span class="path-ic"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+            <div><b><em>04:30</em>Срез на грядке</b><p>Фермер срезает ровно ваши позиции, пока роса не сошла с листьев.</p></div>
+          </li>
+          <li style="--pbg:#fff1e0;--pic:#b45309">
+            <span class="path-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span>
+            <div><b><em>06:00</em>Упаковка в бумагу</b><p>Крафт вместо пластика, каждый пучок подписан именем фермы.</p></div>
+          </li>
+          <li style="--pbg:#d9f5e8;--pic:#1c6b4f">
+            <span class="path-ic"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></span>
+            <div><b><em>08:00</em>Холодовая цепь</b><p>Рефрижератор везёт урожай в город без температурных разрывов.</p></div>
+          </li>
+          <li style="--pbg:#fde3ef;--pic:#c02670">
+            <span class="path-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div><b><em>10:00</em>У вашей двери</b><p>Курьер передаёт корзину и забирает упаковку на переработку.</p></div>
+          </li>
+        </ol>
+      </article>
+      <article class="quote-card" data-reveal data-delay="120">
+        <div class="qmark" aria-hidden="true">“</div>
+        <blockquote>
+          <p>Мы не продаём овощи. Мы продаём утро, в которое их срезали — поэтому работаем только ночью и только под заказ.</p>
+        </blockquote>
+        <div class="qauthor">
+          <span class="avatar" aria-hidden="true">АК</span>
+          <div><b>Андрей Ковалёв</b><span>ферма «Зелёный дол» · Абхазия</span></div>
+        </div>
+        <div class="qbadges">
+          <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Возврат без вопросов</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Упаковка без пластика</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Аудит почвы и воды</span>
+          <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Срез в день заказа</span>
+        </div>
+      </article>
+    </div>
+
+    <figure class="shot farm-shot" data-reveal>
+      <!-- ФОТО 1 · раздел «О лавке», панорама фермы · рекомендуемый размер ≈1600×560 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+      <img class="shot-img" src="ASSETS/images/ЛАВКА .png" alt="Рассвет над грядками фермы: ровные ряды салата, капусты и моркови в лёгком тумане" loading="lazy"> 
+      <div class="shot-default farm-default" aria-hidden="true">
+        <svg class="farm-sun"><use href="#i-sun"/></svg>
+        <div class="farm-row">
+          <svg style="--fdur:6s"><use href="#p-carrot"/></svg>
+          <svg style="--fdur:7s;--fdel:.5s"><use href="#p-tomato"/></svg>
+          <svg style="--fdur:6.5s;--fdel:1s"><use href="#p-broccoli"/></svg>
+          <svg style="--fdur:7.5s;--fdel:.3s"><use href="#p-strawberry"/></svg>
+          <svg style="--fdur:6.2s;--fdel:.8s"><use href="#p-mint"/></svg>
+        </div>
+      </div>
+      <figcaption class="shot-cap">Ферма «Зелёный дол» · Абхазия, утро вторника</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="catalog" data-orn="catalog">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg>каталог свежести</span>
+      <h2>Собери формулу дня</h2>
+      <p class="sec-sub">Переключайте вкладки, добавляйте ингредиенты — справа появится ваш персональный индекс свежести и покрытие витаминов.</p>
+    </div>
+    <div class="catalog-layout">
+      <div data-reveal>
+        <div class="cat-controls">
+          <label class="search-box">
+            <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="sr-only">Поиск по каталогу</span>
+            <input type="search" id="searchInput" placeholder="Найти: морковь, шпинат, ягода…" autocomplete="off">
+          </label>
+          <div class="sort-box">
+            <label class="sr-only" for="sortSelect">Сортировка</label>
+            <select id="sortSelect">
+              <option value="pop">Сначала популярные</option>
+              <option value="priceAsc">Цена: по возрастанию</option>
+              <option value="priceDesc">Цена: по убыванию</option>
+              <option value="vitC">Больше витамина C</option>
+            </select>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" id="tabs" aria-label="Категории продуктов">
+          <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
+          <button class="tab" type="button" role="tab" id="tab-fruit" data-tab="fruit" aria-selected="true" aria-controls="grid">
+            <svg class="ic" style="color:#2f7a3d" aria-hidden="true"><use href="#p-apple"/></svg>Фрукты<span class="tab-n">4</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-veg" data-tab="veg" aria-selected="false" tabindex="-1" aria-controls="grid">
+            <svg class="ic" style="color:#ff8a2a" aria-hidden="true"><use href="#p-carrot"/></svg>Овощи<span class="tab-n">4</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-green" data-tab="green" aria-selected="false" tabindex="-1" aria-controls="grid">
+            <svg class="ic" style="color:#2f9e57" aria-hidden="true"><use href="#p-mint"/></svg>Зелень<span class="tab-n">4</span>
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-berry" data-tab="berry" aria-selected="false" tabindex="-1" aria-controls="grid">
+            <svg class="ic" style="color:#e8508e" aria-hidden="true"><use href="#p-strawberry"/></svg>Ягоды<span class="tab-n">4</span>
+          </button>
+        </div>
+        <div class="legend" aria-label="Что означают витамины">
+          <span class="lg" title="Витамин A и бета-каротин отвечают за зрение и кожу"><i style="--c:#ff8a2a"></i>A — зрение</span>
+          <span class="lg" title="Витамин C поддерживает иммунитет"><i style="--c:#e6b800"></i>C — иммунитет</span>
+          <span class="lg" title="Витамин K нужен костям и свёртываемости крови"><i style="--c:#39c78f"></i>K — кости</span>
+          <span class="lg" title="Клетчатка — пищеварение и сытость"><i style="--c:#58b531"></i>Клетчатка — пищеварение</span>
+        </div>
+        <div class="grid" id="grid" role="tabpanel" aria-labelledby="tab-fruit">
+          <noscript><div class="empty-state"><p>Включите JavaScript, чтобы собрать свою формулу здоровья.</p></div></noscript>
+        </div>
+      </div>
+
+      <aside class="formula" id="formula" data-reveal data-delay="120" aria-label="Моя формула">
+        <div class="f-head">
+          <svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg>
+          <h3>Моя формула</h3>
+          <span class="live">LIVE</span>
+          <span class="f-count" id="fCount">0</span>
+        </div>
+        <ul class="f-list" id="fList"></ul>
+        <div class="f-nutri">
+          <div class="ring-row">
+            <div class="ring" role="img" aria-label="Индекс свежести">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                <circle id="ringFg" cx="60" cy="60" r="52" stroke="url(#ringGrad)" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="ring-txt"><b id="ringVal">0</b><small>индекс</small></div>
+            </div>
+            <p class="f-hint" id="fHint">Добавьте 3–5 ингредиентов из каталога — посчитаем баланс вашей формулы.</p>
+          </div>
+          <div class="vbar" data-bar="a" style="--vg:linear-gradient(90deg,#ffb020,#ff8a2a)"><div class="vbar-l"><span>Витамин A</span><b>0%</b></div><div class="vtrack"><i></i></div></div>
+          <div class="vbar" data-bar="c" style="--vg:linear-gradient(90deg,#ffd23f,#a5e04b)"><div class="vbar-l"><span>Витамин C</span><b>0%</b></div><div class="vtrack"><i></i></div></div>
+          <div class="vbar" data-bar="k" style="--vg:linear-gradient(90deg,#39c78f,#2f9e8f)"><div class="vbar-l"><span>Витамин K</span><b>0%</b></div><div class="vtrack"><i></i></div></div>
+          <div class="vbar" data-bar="f" style="--vg:linear-gradient(90deg,#58b531,#2f7a3d)"><div class="vbar-l"><span>Клетчатка</span><b>0%</b></div><div class="vtrack"><i></i></div></div>
+        </div>
+        <div class="f-sums"><span>Энергия: <b id="kcalEl">0 ккал</b></span><span>Итого: <b id="sumPrice">0 ₽</b></span></div>
+        <div class="f-foot">
+          <button class="btn btn-primary" type="button" id="checkoutBtn" disabled><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg><span id="checkoutLabel">Оформить · 0 ₽</span></button>
+          <button class="clear-btn" type="button" id="clearBtn" disabled>Очистить формулу</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery" data-orn="gallery">
+  <div class="container">
+    <div class="sec-head gal-head" data-reveal style="max-width:none">
+      <div style="max-width:600px">
+        <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>витрина в кадре</span>
+        <h2>Шесть тем о свежести</h2>
+        <p class="sec-sub">Большие кадры о том, как живёт лавка: от ночного среза до корзины у двери. Выбирайте тему — витрина обновляется каждую неделю.</p>
+      </div>
+      <span class="gal-hint"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Новые кадры каждую неделю</span>
+    </div>
+    <div class="gal-bar" data-reveal>
+      <div class="gal-tabs" role="group" aria-label="Темы галереи" id="galTabs">
+        <span class="gal-ind" id="galInd" aria-hidden="true"></span>
+        <button class="gal-tab active" type="button" data-gal="all" aria-pressed="true">Все темы<span class="gal-n">6</span></button>
+        <button class="gal-tab" type="button" data-gal="fruit" aria-pressed="false">Фрукты<span class="gal-n">1</span></button>
+        <button class="gal-tab" type="button" data-gal="veg" aria-pressed="false">Овощи<span class="gal-n">2</span></button>
+        <button class="gal-tab" type="button" data-gal="green" aria-pressed="false">Зелень<span class="gal-n">1</span></button>
+        <button class="gal-tab" type="button" data-gal="berry" aria-pressed="false">Ягоды<span class="gal-n">2</span></button>
+      </div>
+      <div class="fruit-box fb-b" data-anim>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Плетёная корзина с клубникой, голубикой, малиной и смородиной">
+          <ellipse cx="160" cy="184" rx="118" ry="11" fill="#2f7a3d" opacity=".13"/>
+          <g class="fb-i" style="--fdur:6.2s"><use href="#p-strawberry" x="54" y="32" width="78" height="78"/></g>
+          <g class="fb-i" style="--fdur:7.2s;--fdel:.6s"><use href="#p-blueberry" x="118" y="40" width="72" height="72"/></g>
+          <g class="fb-i" style="--fdur:6.6s;--fdel:1.1s"><use href="#p-raspberry" x="176" y="34" width="76" height="76"/></g>
+          <g class="fb-i" style="--fdur:7.8s;--fdel:.3s"><use href="#p-currant" x="234" y="44" width="66" height="66"/></g>
+          <use href="#i-basketw" x="52" y="92" width="216" height="126"/>
+          <g class="fb-i" style="--fdur:5.8s;--fdel:.9s"><use href="#p-mint" x="8" y="118" width="56" height="56"/></g>
+          <g class="fb-i" style="--fdur:6.9s;--fdel:1.5s"><use href="#p-blueberry" x="268" y="140" width="46" height="46"/></g>
+        </svg>
+        <span class="fb-tag"><i></i>Ягоды · пик сезона</span>
+      </div>
+    </div>
+    <p class="gal-count" id="galCount" aria-live="polite">Показано 6 из 6 тем</p>
+    <div class="gal-grid" data-reveal>
+      <article class="gal-card" data-cat="veg">
+        <div class="shot gal-media" style="--sg:radial-gradient(circle at 30% 40%,#e7f3c4,#d3ecab)">
+          <!-- ФОТО 2 · галерея, тема «Урожай вторника» · рекомендуемый размер ≈1100×600 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+          <img class="shot-img" src="assets/images/Урожай вторника 1.png" alt="Ящики со свежей морковью, розовыми томатами и зеленью на деревянном прилавке лавки" loading="lazy">
+          <div class="shot-default" aria-hidden="true"><svg><use href="#p-carrot"/></svg></div>
+          <span class="gal-num" aria-hidden="true">01</span>
+          <span class="gal-cat">Овощи</span>
+        </div>
+        <div class="gal-body">
+          <h3>Урожай вторника</h3>
+          <p>Каждый вторник фермеры привозят то, что срезали ночью: морковь с ботвой, розовые томаты и пучки зелени, которые ещё пахнут росой.</p>
+          <div class="gal-meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Подмосковье · июнь</div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="berry">
+        <div class="shot gal-media" style="--sg:radial-gradient(circle at 60% 30%,#ffe0e8,#fbc9da)">
+          <!-- ФОТО 3 · галерея, тема «Смузи-бар лавки» · рекомендуемый размер ≈1100×600 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+          <img class="shot-img" src="assets/images/Смузи-бар лавки 2.png" alt="Смузи-бар: стаканы клубничного и зелёного смузи, украшенные мятой и свежими ягодами" loading="lazy"> 
+          <div class="shot-default" aria-hidden="true"><svg><use href="#p-strawberry"/></svg></div>
+          <span class="gal-num" aria-hidden="true">02</span>
+          <span class="gal-cat">Ягоды</span>
+        </div>
+        <div class="gal-body">
+          <h3>Смузи-бар лавки</h3>
+          <p>Клубника, малина и мята с грядки превращаются в смузи прямо при вас. Без сахара и сиропов — только лёд и сезонные ягоды.</p>
+          <div class="gal-meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Витрина лавки · лето</div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="green">
+        <div class="shot gal-media" style="--sg:radial-gradient(circle at 40% 60%,#d9efcf,#c2e4b4)">
+          <!-- ФОТО 4 · галерея, тема «Грядка №7» · рекомендуемый размер ≈1100×600 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+          <img class="shot-img" src="assets/images/Грядка №7 3.png" alt="Молодые листья шпината на грядке крупным планом, на листьях капли утренней росы" loading="lazy"> 
+          <div class="shot-default" aria-hidden="true"><svg><use href="#p-spinach"/></svg></div>
+          <span class="gal-num" aria-hidden="true">03</span>
+          <span class="gal-cat">Зелень</span>
+        </div>
+        <div class="gal-body">
+          <h3>Грядка №7</h3>
+          <p>Наша витринная грядка: шпинат, руккола и базилик растут в открытом грунте и проходят аудит почвы каждый сезон.</p>
+          <div class="gal-meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Калуга · открытый грунт</div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="veg">
+        <div class="shot gal-media" style="--sg:radial-gradient(circle at 60% 40%,#ffe4dc,#ffd0c2)">
+          <!-- ФОТО 5 · галерея, тема «Фермерский рынок» · рекомендуемый размер ≈1100×600 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+          <img class="shot-img" src="assets/images/Фермерский рынок 4.png" alt="Фермерский рынок: продавец взвешивает спелые розовые томаты на деревянных весах" loading="lazy"> -->
+          <div class="shot-default" aria-hidden="true"><svg><use href="#p-tomato"/></svg></div>
+          <span class="gal-num" aria-hidden="true">04</span>
+          <span class="gal-cat">Овощи</span>
+        </div>
+        <div class="gal-body">
+          <h3>Фермерский рынок</h3>
+          <p>По субботам лавка выезжает на рынок: честные весы, дегустация томатов и разговоры о том, чем живёт земля.</p>
+          <div class="gal-meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Краснодар · суббота</div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="fruit">
+        <div class="shot gal-media" style="--sg:radial-gradient(circle at 30% 50%,#fdf3cd,#f8e6a8)">
+          <!-- ФОТО 6 · галерея, тема «Витрина недели» · рекомендуемый размер ≈1100×600 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+          <img class="shot-img" src="assets/images/Витрина недели 5.png" alt="Витрина недели: лимоны, киви и авокадо, выложенные пирамидой на колотом льду" loading="lazy"> 
+          <div class="shot-default" aria-hidden="true"><svg><use href="#p-lemon"/></svg></div>
+          <span class="gal-num" aria-hidden="true">05</span>
+          <span class="gal-cat">Фрукты</span>
+        </div>
+        <div class="gal-body">
+          <h3>Витрина недели</h3>
+          <p>Лимоны, киви и авокадо выкладываем пирамидой на колотый лёд. То, что не продалось за неделю, уезжает в смузи-бар — ничего не выбрасываем.</p>
+          <div class="gal-meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Лавка · понедельник</div>
+        </div>
+      </article>
+      <article class="gal-card" data-cat="berry">
+        <div class="shot gal-media" style="--sg:radial-gradient(circle at 50% 40%,#e2e6fb,#ccd4f5)">
+          <!-- ФОТО 7 · галерея, тема «Корзина подписки» · рекомендуемый размер ≈1100×600 · раскомментируйте строку ниже и вставьте путь к своему файлу в src -->
+          <img class="shot-img" src="assets/images/Корзина подписки 6.png" alt="Корзина подписки в крафтовой бумаге: сверху голубика, малина и свежий пучок мяты" loading="lazy"> 
+          <div class="shot-default" aria-hidden="true"><svg><use href="#p-blueberry"/></svg></div>
+          <span class="gal-num" aria-hidden="true">06</span>
+          <span class="gal-cat">Ягоды</span>
+        </div>
+        <div class="gal-body">
+          <h3>Корзина подписки</h3>
+          <p>Раз в неделю нутрициолог собирает корзину под ваш ритм: голубика для памяти, малина для клетчатки, мята для вечернего чая.</p>
+          <div class="gal-meta"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Подписка · четверг</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="delivery" data-orn="delivery">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>как это работает</span>
+      <h2>Три шага до свежей корзины</h2>
+    </div>
+    <div class="del-layout">
+      <ol class="steps">
+        <li class="step" data-reveal style="--sbg:#dcf2b4;--sic:#2f7a3d">
+          <div class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg></div>
+          <div><div class="step-n">ШАГ 01</div><h3>Соберите формулу</h3><p>Выберите 3–5 ингредиентов в каталоге — индекс свежести подскажет, чего не хватает: витаминов A, C, K или клетчатки.</p></div>
+        </li>
+        <li class="step" data-reveal data-delay="120" style="--sbg:#fff1e0;--sic:#b45309">
+          <div class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></div>
+          <div><div class="step-n">ШАГ 02</div><h3>Ферма собирает урожай</h3><p>В ночь перед доставкой фермеры срезают ровно ваши позиции и упаковывают их в бумагу без пластика.</p></div>
+        </li>
+        <li class="step" data-reveal data-delay="240" style="--sbg:#d9f5e8;--sic:#1c6b4f">
+          <div class="step-ic"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg></div>
+          <div><div class="step-n">ШАГ 03</div><h3>Курьер до 10:00</h3><p>Утром корзина у двери. Что-то не понравилось — вернём деньги без вопросов и лишних форм.</p></div>
+        </li>
+      </ol>
+      <div class="del-side">
+        <div class="sub-card" data-reveal data-delay="150">
+          <svg aria-hidden="true"><use href="#p-raspberry"/></svg>
+          <h3>Корзина недели по подписке</h3>
+          <ul class="perks">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>−10% на каждую корзину</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Меню составляет нутрициолог</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Пауза и отмена в один клик</li>
+          </ul>
+          <form class="sub-form" id="subForm" novalidate>
+            <label class="sr-only" for="subEmail">Ваш email</label>
+            <input type="email" id="subEmail" placeholder="you@example.ru" autocomplete="email">
+            <button class="btn btn-primary" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Хочу корзину</button>
+          </form>
+          <p class="sub-err" id="subErr" role="alert"></p>
+          <div class="sub-ok" id="subOk" hidden>
+            <span class="okc"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <div><b>Вы в списке!</b><small>Первое меню корзины придёт в четверг утром.</small></div>
+          </div>
+          <p class="sub-note">Подписываясь, вы соглашаетесь получать одно письмо в неделю. Никакого спама — только сезонные меню.</p>
+        </div>
+
+        <div class="fruit-box fb-c" data-anim data-reveal data-delay="220">
+          <svg viewBox="0 0 420 200" role="img" aria-label="Витрина фруктов: лимоны, яблоки, авокадо, киви и бананы на деревянном поддоне">
+            <ellipse cx="210" cy="190" rx="172" ry="10" fill="#2f7a3d" opacity=".13"/>
+            <g class="fb-i" style="--fdur:6.4s"><use href="#p-lemon" x="76" y="6" width="68" height="68"/></g>
+            <g class="fb-i" style="--fdur:7.4s;--fdel:.5s"><use href="#p-apple" x="140" y="2" width="72" height="72"/></g>
+            <g class="fb-i" style="--fdur:6.8s;--fdel:1s"><use href="#p-avocado" x="206" y="4" width="74" height="74"/></g>
+            <g class="fb-i" style="--fdur:7.9s;--fdel:.3s"><use href="#p-kiwi" x="272" y="8" width="66" height="66"/></g>
+            <g class="fb-i" style="--fdur:6.1s;--fdel:.8s"><use href="#p-banana" x="330" y="10" width="64" height="64"/></g>
+            <use href="#i-crate" x="60" y="44" width="300" height="150"/>
+            <g class="fb-i" style="--fdur:5.9s;--fdel:1.3s"><use href="#p-mint" x="10" y="120" width="58" height="58"/></g>
+            <g class="fb-i" style="--fdur:7.1s;--fdel:.2s"><use href="#p-tomato" x="362" y="128" width="52" height="52"/></g>
+          </svg>
+          <span class="fb-tag"><i></i>Витрина · понедельник</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="footer-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40C240 80 480 0 720 30C960 60 1200 10 1440 40L1440 80L0 80Z" fill="currentColor"/></svg>
+</div>
+<footer id="contacts">
+  <div class="foot-fruits" data-anim aria-hidden="true">
+    <span style="left:4%;top:22%;width:96px;--fdur:11s"><svg><use href="#p-apple"/></svg></span>
+    <span style="left:26%;top:64%;width:78px;--fdur:13s;--fdel:1.2s"><svg><use href="#p-carrot"/></svg></span>
+    <span style="left:48%;top:16%;width:88px;--fdur:12s;--fdel:.6s"><svg><use href="#p-lemon"/></svg></span>
+    <span style="left:68%;top:70%;width:82px;--fdur:14s;--fdel:1.8s"><svg><use href="#p-strawberry"/></svg></span>
+    <span style="left:88%;top:30%;width:92px;--fdur:10.5s;--fdel:.9s"><svg><use href="#p-broccoli"/></svg></span>
+  </div>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="Наверх">
+          <svg aria-hidden="true"><use href="#i-logo"/></svg>
+          <span class="logo-txt"><b>ФОРМУЛА</b><span>здоровья</span></span>
+        </a>
+        <p>Эко-лавка свежести: соединяем город и грядку напрямую, без складов и посредников.</p>
+        <div class="foot-neon">СВЕЖЕСТЬ — ЭТО НАУКА</div>
+        <div class="socials">
+          <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg class="ic" aria-hidden="true"><use href="#i-vk"/></svg></a>
+          <a href="https://rutube.ru/" target="_blank" rel="noopener" aria-label="Рутуб"><svg class="ic" aria-hidden="true"><use href="#i-rutube"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Навигация в подвале">
+        <h4>Разделы</h4>
+        <ul class="foot-links">
+          <li><a href="#about" data-nav>О лавке</a></li>
+          <li><a href="#catalog" data-nav>Каталог</a></li>
+          <li><a href="#gallery" data-nav>Галерея</a></li>
+          <li><a href="#delivery" data-nav>Доставка</a></li>
+          <li><a href="#contacts" data-nav>Контакты</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Контакты</h4>
+        <ul class="foot-contact">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Москва, ул. Садовая, 12</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+74951203824">+7 (495) 120-38-24</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:hello@formula-zdorovia.ru">hello@formula-zdorovia.ru</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Режим лавки</h4>
+        <div class="hours-big">8:00 — 22:00</div>
+        <p class="hours-note">Ежедневно, без выходных.<br>Доставка корзин — до 10:00.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Формула Здоровья» · Сделано с любовью и клетчаткой 🥑</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <span class="mb-count" id="mbCount">0</span>
+  <div class="mb-txt"><b id="mbTotal">0 ₽</b><small>ингредиентов в формуле</small></div>
+  <button class="btn btn-primary" type="button" id="mbBtn">К формуле<svg class="ic ic-s" aria-hidden="true"><use href="#i-right"/></svg></button>
+</div>
+<button id="backTop" type="button" aria-label="Наверх"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="checkoutOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head">
+      <svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg>
+      <h3 id="mTitle">Ваша корзина свежести</h3>
+      <button class="m-close" type="button" id="mClose" aria-label="Закрыть окно"><svg class="ic ic-s" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="m-body" id="mViewForm">
+      <ul class="m-list" id="mList"></ul>
+      <div class="m-del-note"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><span id="mDelNote">Доставка завтра до 10:00</span></div>
+      <div class="m-rows">
+        <div><span>Продукты</span><b id="mSub">0 ₽</b></div>
+        <div><span>Доставка</span><b id="mDel">0 ₽</b></div>
+        <div class="m-grand"><span>Итого</span><b id="mTotal">0 ₽</b></div>
+      </div>
+      <form id="checkoutForm" novalidate>
+        <div class="fields">
+          <div class="field" id="fieldName">
+            <label for="fName">Как вас зовут?</label>
+            <input id="fName" type="text" placeholder="Мария" autocomplete="name">
+            <span class="err">Введите имя (от 2 букв)</span>
+          </div>
+          <div class="field" id="fieldPhone">
+            <label for="fPhone">Телефон курьеру</label>
+            <input id="fPhone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel">
+            <span class="err">Нужно минимум 10 цифр</span>
+          </div>
+        </div>
+        <div class="m-foot">
+          <button class="btn btn-primary" type="submit" id="mConfirm"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span id="mConfirmLabel">Подтвердить заказ</span></button>
+        </div>
+      </form>
+    </div>
+    <div class="m-ok-view" id="mViewOk" hidden>
+      <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+      <div class="ok-big"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h3>Заказ <span id="mOrder">ФЗ-0000</span> собран!</h3>
+      <p><b id="mName">Друг</b>, фермеры уже получили список. Ночью срежем урожай, а утром курьер привезёт корзину до 10:00. 🥬</p>
+      <button class="btn btn-primary" type="button" id="mOk">Отлично!</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
